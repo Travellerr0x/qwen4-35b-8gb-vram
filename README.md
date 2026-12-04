@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B at 79–82 tok/s on 8 GB VRAM (32K–512K Context)
 
-> **Running Alibaba's 35B MoE (`Qwen4-35B-A3B`, `UD-IQ4_XS` 4-bit dynamic quant) at 79–82 tok/s on code (86–88 tok/s warm peak) on an 8 GB VRAM Windows desktop — with Chrome open, 4–5+ GB free RAM, zero main-model degradation, and up to 512K context fully on GPU.**
+> **Running Alibaba's 35B MoE (`Qwen4-35B-A3B`, `UD-IQ4_XS` 4-bit dynamic quant) at 79–82 tok/s on code (86–88 tok/s warm peak) on an 8 GB VRAM Windows desktop, 4–5+ GB free RAM, zero main-model degradation, and up to 512K context fully on GPU.**
 
 [![Engine](https://img.shields.io/badge/Engine-llama.cpp%20b12977-blue)](https://github.com/ggml-org/llama.cpp)
 [![Model](https://img.shields.io/badge/Model-Qwen4--35B--A3B%20UD--IQ4__XS-orange)](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)
