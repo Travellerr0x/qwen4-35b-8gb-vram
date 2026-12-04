@@ -23,7 +23,7 @@ All numbers below use the exact same **`unsloth/Qwen4-35B-A3B-GGUF` (`UD-IQ4_XS`
 | **256K Long Context** (`DFlash2 Q4_0`) | 262,144 | 2150 MiB* | **72.24** | **51.75** | **69.71** | **64.57** | **75.0** | 7.71 GB / 4.2 GB | **29K** NIAH PASS |
 | **512K Ultra Context** (`DFlash2 Q4_0`) | 524,288 | 400 MiB | **45.97** | **32.48** | **42.97** | **40.47** | **49.9** | 7.67 GB / 4.0 GB | **14.6K** NIAH PASS |
 
-*\*Note: Launch scripts default to slightly more conservative `3000 MiB` (128K) and `2100 MiB` (256K) MoE cache budgets for extra Windows desktop/Chrome VRAM safety margin.*  
+*\*Note: Launch scripts default to slightly more conservative `3000 MiB` (128K) and `2100 MiB` (256K) MoE cache budgets for extra Windows DWM VRAM headroom.*  
 *\*Why Code/JSON is faster than Prose: `DFlash2` achieves ~48–50% draft acceptance on structured code/JSON vs ~25–33% on open-ended creative prose. Both are reported separately for full transparency.*
 
 ---

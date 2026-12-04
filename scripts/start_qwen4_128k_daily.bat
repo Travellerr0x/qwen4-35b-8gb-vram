@@ -16,7 +16,7 @@ REM See README.md for masks for 6-core, 8-core, or AMD Ryzen CPUs.
 if not defined CPU_THREADS set "CPU_THREADS=7"
 if not defined CPU_MASK    set "CPU_MASK=0x5554"
 
-REM GPU MoE Cache (MiB): 3000 MiB leaves safe desktop/Chrome headroom on 8 GB VRAM.
+REM GPU MoE Cache (MiB): 3000 MiB leaves safe desktop VRAM headroom on 8 GB GPUs.
 if not defined MOE_CACHE_MIB set "MOE_CACHE_MIB=3000"
 
 echo ============================================================================
