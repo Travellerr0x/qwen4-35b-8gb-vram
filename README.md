@@ -12,7 +12,7 @@ Out of the box on an 8 GB GPU + 32 GB RAM Windows PC, `Qwen4-35B-A3B` typically 
 
 ---
 
-## Headline Results (Windows 11, Chrome & Desktop Open)
+## Headline Results (Windows 11)
 
 All numbers below use the exact same **`unsloth/Qwen4-35B-A3B-GGUF` (`UD-IQ4_XS`)** main weights (`temperature=0`, 512–600 decode tokens per prompt, warm GPU MoE cache):
 
