@@ -1,0 +1,29 @@
+# Model weights & archives (never commit large binaries)
+*.gguf
+*.gguf.*
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.zip
+*.7z
+*.tar.gz
+*.exe
+*.dll
+
+# Local runtime folders
+bin/
+models/
+downloads/
+tools/
+
+# Logs & temporary files
+*.log
+*.server.log
+*.pem
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
