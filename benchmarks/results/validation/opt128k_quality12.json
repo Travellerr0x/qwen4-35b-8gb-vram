@@ -1,0 +1,129 @@
+{
+  "passed": 10,
+  "executed": 12,
+  "total": 12,
+  "tests": [
+    {
+      "name": "01_coding_lru_ttl",
+      "thinking": false,
+      "tokens": 836,
+      "elapsed_s": 13.264,
+      "server_tg_tps": 70.73,
+      "e2e_tps": 63.03,
+      "pass": true,
+      "output": "PASS_01"
+    },
+    {
+      "name": "02_coding_dijkstra_shortest_count",
+      "thinking": true,
+      "tokens": 3072,
+      "elapsed_s": 46.772,
+      "server_tg_tps": 67.64,
+      "e2e_tps": 65.68,
+      "pass": false,
+      "output": "File \"<TEMP>\\qwen4_eval_b_n6olvh\\solution_test.py\", line 3\n    A single Dijkstra pass that adds counts on \"equal distance\" relaxations is **wrong** when zero\\u2011weight edges exist: a node `v` with `dist[v] == d` may be popped *before* another node `u` with `dist[u] == d` that has a zero\\u2011weight edge `u -> v`, so the paths through `u` are never propagated to `v`.\n                                                                                                  ^\nSyntaxError: invalid character '\\u2011' (U+2011)"
+    },
+    {
+      "name": "03_bugfix_interval_subtract",
+      "thinking": false,
+      "tokens": 399,
+      "elapsed_s": 8.72,
+      "server_tg_tps": 61.68,
+      "e2e_tps": 45.76,
+      "pass": true,
+      "output": "PASS_03"
+    },
+    {
+      "name": "04_coding_expression_evaluator",
+      "thinking": false,
+      "tokens": 743,
+      "elapsed_s": 11.13,
+      "server_tg_tps": 74.18,
+      "e2e_tps": 66.76,
+      "pass": true,
+      "output": "PASS_04"
+    },
+    {
+      "name": "05_coding_topological_lexicographic",
+      "thinking": false,
+      "tokens": 550,
+      "elapsed_s": 9.474,
+      "server_tg_tps": 65.75,
+      "e2e_tps": 58.05,
+      "pass": false,
+      "output": "Traceback (most recent call last):\n  File \"<TEMP>\\qwen4_eval_4431h99i\\solution_test.py\", line 5, in <module>\n    def lex_topo_sort(nodes: list[str], edges: list[tuple[str, u, str]]) -> list[str] | None:\n                                                               ^\nNameError: name 'u' is not defined"
+    },
+    {
+      "name": "06_coding_token_bucket_limiter",
+      "thinking": false,
+      "tokens": 277,
+      "elapsed_s": 5.46,
+      "server_tg_tps": 65.27,
+      "e2e_tps": 50.73,
+      "pass": true,
+      "output": "PASS_06"
+    },
+    {
+      "name": "07_coding_edit_distance_ops",
+      "thinking": false,
+      "tokens": 492,
+      "elapsed_s": 6.327,
+      "server_tg_tps": 91.71,
+      "e2e_tps": 77.76,
+      "pass": true,
+      "output": "PASS_07"
+    },
+    {
+      "name": "08_coding_csv_rfc4180_parser",
+      "thinking": false,
+      "tokens": 397,
+      "elapsed_s": 6.027,
+      "server_tg_tps": 77.73,
+      "e2e_tps": 65.87,
+      "pass": true,
+      "output": "PASS_08"
+    },
+    {
+      "name": "09_bugfix_binary_search_rotated",
+      "thinking": false,
+      "tokens": 155,
+      "elapsed_s": 3.319,
+      "server_tg_tps": 86.06,
+      "e2e_tps": 46.7,
+      "pass": true,
+      "output": "PASS_09"
+    },
+    {
+      "name": "10_coding_dp_word_break_all",
+      "thinking": false,
+      "tokens": 317,
+      "elapsed_s": 5.956,
+      "server_tg_tps": 65.16,
+      "e2e_tps": 53.22,
+      "pass": true,
+      "output": "PASS_10"
+    },
+    {
+      "name": "11_reasoning_math_combinatorics",
+      "thinking": true,
+      "tokens": 350,
+      "elapsed_s": 5.321,
+      "server_tg_tps": 80.14,
+      "e2e_tps": 65.78,
+      "pass": true,
+      "got": "1",
+      "expected": "1"
+    },
+    {
+      "name": "12_reasoning_modular_exponentiation",
+      "thinking": true,
+      "tokens": 259,
+      "elapsed_s": 3.137,
+      "server_tg_tps": 103.43,
+      "e2e_tps": 82.56,
+      "pass": true,
+      "got": "8",
+      "expected": "8"
+    }
+  ]
+}

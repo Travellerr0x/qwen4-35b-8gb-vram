@@ -1,0 +1,26 @@
+{
+  "avg_tg_tps": 40.6,
+  "avg_client_tg_tps": 40.58,
+  "results": {
+    "long_64k": {
+      "prompt_tokens": 116981,
+      "completion_tokens": 216,
+      "ttft_s": 530.848,
+      "gen_s": 5.298,
+      "total_s": 536.146,
+      "timing_source": "server",
+      "pp_tps": 220.42,
+      "tg_tps": 40.6,
+      "server_pp_tps": 220.42,
+      "server_tg_tps": 40.6,
+      "client_pp_tps": 220.37,
+      "client_tg_tps": 40.58,
+      "e2e_tg_tps": 0.4,
+      "draft_accepted": 131,
+      "draft_total": 336,
+      "vram_used_mb": 7676,
+      "content_preview": "Based on the comment embedded in the archive (between `process_record_727` and `process_record_728`):\n\n- **Production signing shard key ID:** `QWEN4-BLACKWELL-9472-ALPHA`\n- **Retry backoff multiplier:** `2.75x`\n- **Hard ",
+      "needle_pass": true
+    }
+  }
+}

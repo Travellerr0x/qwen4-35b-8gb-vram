@@ -1,8 +1,10 @@
 """
-Standardized throughput & quality benchmark suite for Qwen4-35B-A3B local inference.
+Standardized throughput, long-generation, and long-context benchmark suite for Qwen4-35B-A3B.
 Works against any OpenAI-compatible server (llama-server, ninfer-serve, etc.).
-Measures sustained single-stream decode TPS, prefill TPS, TTFT, VRAM/RAM usage,
-and validates coding/reasoning quality.
+
+Explicitly records BOTH server-reported timings and independent client-observed timings
+(`server_pp_tps`, `server_tg_tps`, `client_pp_tps`, `client_tg_tps`, `timing_source`),
+plus TTFT, end-to-end latency, VRAM usage, and long-context needle retrieval verification.
 """
 import argparse
 import json
@@ -53,11 +55,38 @@ PROMPTS = {
         ),
         "max_tokens": 600,
     },
+    "long_gen_code_2k": {
+        "system": "You are a principal distributed systems engineer writing thorough, production-grade Python.",
+        "user": (
+            "Design and implement a complete, self-contained Python 3.12 mini Raft-like replicated key-value store simulation "
+            "in a single module with: (1) an in-memory deterministic network simulator supporting partitions, packet drops, and "
+            "message delays; (2) leader election with randomized election timeouts, term numbers, and vote persistence; "
+            "(3) log replication with AppendEntries consistency checks, conflict backtracking, and commit index advancement; "
+            "(4) a deterministic state machine supporting SET, DELETE, CAS, and SNAPSHOT commands; and "
+            "(5) a comprehensive unittest suite testing normal replication, leader failover, minority partition isolation, "
+            "and log divergence recovery. Write complete, well-commented code without abbreviating or skipping methods."
+        ),
+        "max_tokens": 2500,
+    },
+    "long_gen_arch_3k": {
+        "system": "You are a staff ML systems architect writing a detailed engineering design document.",
+        "user": (
+            "Write a comprehensive, deeply technical architecture specification for an open-source, hardware-aware local LLM "
+            "inference orchestrator supporting hybrid CPU/GPU Mixture-of-Experts execution on consumer desktops (8 GB to 24 GB VRAM). "
+            "Cover every subsystem in depth: (1) hardware topology & bandwidth probing (PCIe, GDDR, DDR, CPU cache/SIMD); "
+            "(2) dynamic GPU expert cache replacement policies (LFU vs LRU vs frequency-decay) and CPU/GPU split scheduling; "
+            "(3) speculative decoding integration (MTP vs parallel diffusion drafters, verification batching, adaptive draft length); "
+            "(4) KV cache quantization & hybrid linear-attention state management; (5) Windows WDDM vs Linux CUDA memory pinning "
+            "constraints; (6) automated benchmark calibration loop with OOM recovery; and (7) concrete pseudocode and telemetry schemas "
+            "for each component. Be thorough and exhaustive."
+        ),
+        "max_tokens": 3500,
+    },
 }
 
 
 def build_long_context_prompt(target_tokens_approx: int = 8192) -> dict:
-    """Build a ~8K-token synthetic codebase + hidden bug/fact needle for prefill + retrieval testing."""
+    """Build a synthetic codebase of ~target_tokens_approx tokens with a hidden needle at 50% depth."""
     filler_block = (
         "def process_record_{i}(payload: dict[str, int], scale: float = 1.0) -> float:\n"
         "    total = 0.0\n"
@@ -67,7 +96,7 @@ def build_long_context_prompt(target_tokens_approx: int = 8192) -> dict:
         "    return round(total, 4)\n\n"
     )
     chunks = []
-    # ~45 tokens per block -> ~180 blocks for ~8100 tokens
+    # ~45 tokens per block
     n_blocks = max(20, target_tokens_approx // 45)
     needle_pos = n_blocks // 2
     for i in range(n_blocks):
@@ -135,7 +164,7 @@ def run_chat_stream(base_url: str, model: str, system: str, user: str, max_token
     usage = {}
     timings = {}
 
-    with urllib.request.urlopen(req, timeout=300) as resp:
+    with urllib.request.urlopen(req, timeout=600) as resp:
         for raw_line in resp:
             line = raw_line.decode("utf-8", errors="replace").strip()
             if not line or not line.startswith("data:"):
@@ -173,12 +202,14 @@ def run_chat_stream(base_url: str, model: str, system: str, user: str, max_token
     prompt_tokens = usage.get("prompt_tokens") or timings.get("prompt_n") or 0
     completion_tokens = usage.get("completion_tokens") or timings.get("predicted_n") or chunk_count
 
-    # Prefer server-reported timings if present, else compute client-side
-    server_pp_tps = timings.get("prompt_per_second")
-    server_tg_tps = timings.get("predicted_per_second")
+    server_pp_tps = round(timings["prompt_per_second"], 2) if timings.get("prompt_per_second") else None
+    server_tg_tps = round(timings["predicted_per_second"], 2) if timings.get("predicted_per_second") else None
 
-    client_pp_tps = (prompt_tokens / ttft) if (prompt_tokens > 0 and ttft > 0) else 0.0
-    client_tg_tps = ((completion_tokens - 1) / gen_time) if (completion_tokens > 1 and gen_time > 0) else 0.0
+    client_pp_tps = round((prompt_tokens / ttft), 2) if (prompt_tokens > 0 and ttft > 0) else 0.0
+    client_tg_tps = round(((completion_tokens - 1) / gen_time), 2) if (completion_tokens > 1 and gen_time > 0) else 0.0
+    e2e_tg_tps = round((completion_tokens / total_time), 2) if (completion_tokens > 0 and total_time > 0) else 0.0
+
+    timing_source = "server" if server_tg_tps is not None else "client"
 
     return {
         "prompt_tokens": prompt_tokens,
@@ -186,9 +217,14 @@ def run_chat_stream(base_url: str, model: str, system: str, user: str, max_token
         "ttft_s": round(ttft, 3),
         "gen_s": round(gen_time, 3),
         "total_s": round(total_time, 3),
-        "pp_tps": round(server_pp_tps if server_pp_tps else client_pp_tps, 2),
-        "tg_tps": round(server_tg_tps if server_tg_tps else client_tg_tps, 2),
-        "client_tg_tps": round(client_tg_tps, 2),
+        "timing_source": timing_source,
+        "pp_tps": server_pp_tps if server_pp_tps is not None else client_pp_tps,
+        "tg_tps": server_tg_tps if server_tg_tps is not None else client_tg_tps,
+        "server_pp_tps": server_pp_tps,
+        "server_tg_tps": server_tg_tps,
+        "client_pp_tps": client_pp_tps,
+        "client_tg_tps": client_tg_tps,
+        "e2e_tg_tps": e2e_tg_tps,
         "draft_accepted": timings.get("draft_n_accepted"),
         "draft_total": timings.get("draft_n"),
         "content": "".join(content_parts),
@@ -210,16 +246,15 @@ def main():
     if args.warmup:
         print("[warmup] Running short warmup prompt...", flush=True)
         w = run_chat_stream(args.url, args.model, "Be concise.", "Write a Python function `add(a, b)` returning a+b.", 64, thinking=False)
-        print(f"[warmup] done: {w['completion_tokens']} tok @ {w['tg_tps']} tok/s (VRAM {w['vram_used_mb']} MB)", flush=True)
+        print(f"[warmup] done: {w['completion_tokens']} tok @ {w['tg_tps']} tok/s ({w['timing_source']}, VRAM {w['vram_used_mb']} MB)", flush=True)
 
     selected = [t.strip() for t in args.tests.split(",") if t.strip()]
     results = {}
 
     for name in selected:
-        if name == "long_8k":
-            p = build_long_context_prompt(8192)
-        elif name == "long_16k":
-            p = build_long_context_prompt(16384)
+        if name.startswith("long_") and name.endswith("k") and name[5:-1].isdigit():
+            k_val = int(name[5:-1])
+            p = build_long_context_prompt(k_val * 1024)
         elif name in PROMPTS:
             p = PROMPTS[name]
         else:
@@ -231,7 +266,7 @@ def main():
                               temperature=0.0, thinking=args.thinking)
         results[name] = {k: v for k, v in res.items() if k not in ("content", "reasoning")}
         results[name]["content_preview"] = res["content"][:220]
-        if name == "long_8k" or name == "long_16k":
+        if name.startswith("long_") and name.endswith("k") and name[5:-1].isdigit():
             found = ("QWEN4-BLACKWELL-9472-ALPHA" in res["content"]) and ("2.75" in res["content"]) and ("19" in res["content"])
             results[name]["needle_pass"] = found
         if name == "json_structured":
@@ -250,9 +285,9 @@ def main():
             pct = 100.0 * res["draft_accepted"] / max(1, res["draft_total"])
             acc_str = f" | draft_acc={res['draft_accepted']}/{res['draft_total']} ({pct:.1f}%)"
         print(
-            f"  pp={res['prompt_tokens']} tok @ {res['pp_tps']} tok/s (TTFT {res['ttft_s']}s) | "
-            f"tg={res['completion_tokens']} tok @ {res['tg_tps']} tok/s (client {res['client_tg_tps']}){acc_str} | "
-            f"VRAM={res['vram_used_mb']} MB",
+            f"  pp={res['prompt_tokens']} tok @ srv={res['server_pp_tps']} / cli={res['client_pp_tps']} tok/s (TTFT {res['ttft_s']}s) | "
+            f"tg={res['completion_tokens']} tok @ srv={res['server_tg_tps']} / cli={res['client_tg_tps']} / e2e={res['e2e_tg_tps']} tok/s "
+            f"[{res['timing_source']}]{acc_str} | total={res['total_s']}s | VRAM={res['vram_used_mb']} MB",
             flush=True,
         )
         if "needle_pass" in results[name]:
@@ -260,13 +295,15 @@ def main():
         if "json_valid" in results[name]:
             print(f"  json_valid={results[name]['json_valid']}", flush=True)
 
-    tg_vals = [v["tg_tps"] for k, v in results.items() if v["tg_tps"] > 0]
+    tg_vals = [v["tg_tps"] for v in results.values() if v["tg_tps"] > 0]
+    cli_vals = [v["client_tg_tps"] for v in results.values() if v["client_tg_tps"] > 0]
     avg_tg = round(sum(tg_vals) / len(tg_vals), 2) if tg_vals else 0.0
-    print(f"\n>>> SUMMARY avg_tg={avg_tg} tok/s across {len(tg_vals)} tests <<<", flush=True)
+    avg_cli_tg = round(sum(cli_vals) / len(cli_vals), 2) if cli_vals else 0.0
+    print(f"\n>>> SUMMARY avg_tg={avg_tg} tok/s (client_avg={avg_cli_tg} tok/s) across {len(tg_vals)} tests <<<", flush=True)
 
     if args.out:
         with open(args.out, "w", encoding="utf-8") as f:
-            json.dump({"avg_tg_tps": avg_tg, "results": results}, f, indent=2)
+            json.dump({"avg_tg_tps": avg_tg, "avg_client_tg_tps": avg_cli_tg, "results": results}, f, indent=2)
         print(f"Saved results to {args.out}")
 
 

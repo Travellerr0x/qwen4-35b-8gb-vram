@@ -1,0 +1,122 @@
+[
+  {
+    "idx": 1,
+    "prompt": "Write a Python one-liner to flatten a 2D list of ints.",
+    "tokens": 192,
+    "sha256": "b03c3b246724241065b16c1545cf3fb029397c16308df7b0a71e791ace257ff1",
+    "content": "```python\nflat_list = [num for sublist in matrix for num in sublist]\n```\n\n**Example:**\n```python\nmatrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nflat_list = [num for sublist in matrix for num in sublist]\nprint(flat_list)  # [1, 2, 3, 4, 5, 6, 7, 8, 9]\n```\n\n**How it works:**\n- The outer loop (`for sublist in matrix`) iterates over each inner list.\n- The inner loop (`for num in sublist`) iterates over each element in that inner list.\n- Each element (`num`) is collected into the new flat list.\n\n**Alternative using `itertools`:**\n```python\nfrom itertools import chain\nflat_list = list(chain.from",
+    "server_tg_tps": 46.25
+  },
+  {
+    "idx": 2,
+    "prompt": "Explain the difference between a mutex and a semaphore in 2 sentences.",
+    "tokens": 71,
+    "sha256": "0ef19f8c994ec2b7c4fc76e09daf5d3799def1715c5a1e4894e074ae17587a0c",
+    "content": "A **mutex** is a locking mechanism that allows only one thread to access a resource at a time, where the same thread that locks it must unlock it. A **semaphore** is a signaling mechanism that allows a specified number of threads to access a resource concurrently, and it can be released by a different thread than the one that acquired it.",
+    "server_tg_tps": 50.75
+  },
+  {
+    "idx": 3,
+    "prompt": "What is the time complexity of building a binary heap from an unsorted array of n elements?",
+    "tokens": 192,
+    "sha256": "d0fdd3c557e7a6cad80ba5d18ee1e925bfb48a01d6873d9dd486ae10433bd780",
+    "content": "## O(n)\n\nBuilding a binary heap from an unsorted array using the standard **bottom-up heapify** approach runs in **O(n)** time.\n\n### Why not O(n log n)?\n\nA naive approach of inserting elements one by one would cost O(n log n), but the optimal algorithm works differently:\n\n1. Start from the **last non-leaf node** (index `\u230an/2\u238b - 1`)\n2. **Sift down** each node toward the leaves\n\n### Key insight\n\nThe cost depends on the **height** of each node, not just the number of nodes. Most nodes are near the bottom (cheap to sift), and only a few are near the root (expensive to sift).\n\nThe total work sums to:\n\n$$\\sum_{h=0}^{\\log n} \\frac{n}{2^{h+1}} \\cdot O(h)",
+    "server_tg_tps": 53.49
+  },
+  {
+    "idx": 4,
+    "prompt": "Give the exact SQL query to find duplicate emails in a `users(id, email)` table.",
+    "tokens": 115,
+    "sha256": "95e316ce2bc6519c198a88a0972aa0649fb0385cf4ed4b62ddd106720d8989c3",
+    "content": "```sql\nSELECT email, COUNT(*)\nFROM users\nGROUP BY email\nHAVING COUNT(*) > 1;\n```\n\nThis groups rows by `email`, keeps only groups with more than one occurrence, and returns the duplicated email(s) along with their count.\n\n**To retrieve the full rows** (including `id`) of duplicate emails:\n\n```sql\nSELECT id, email\nFROM users\nWHERE email IN (\n    SELECT email\n    FROM users\n    GROUP BY email\n    HAVING COUNT(*) > 1\n);\n```",
+    "server_tg_tps": 52.75
+  },
+  {
+    "idx": 5,
+    "prompt": "Write a regex matching valid IPv4 octets 0-255.",
+    "tokens": 192,
+    "sha256": "3aef9173ce5d2cf82e5be2501ef4974f667289cf81963065dccbeaa4ee319fdc",
+    "content": "```\n25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?\n```\n\n**Breakdown:**\n\n| Alternative | Matches | Range |\n|---|---|---|\n| `25[0-5]` | 250\u2013255 | 3 digits |\n| `2[0-4][0-9]` | 200\u2013249 | 3 digits |\n| `[01]?[0-9][0-9]?` | 0\u2013199 | 1\u20133 digits |\n\n**Full IPv4 address regex:**\n\n```\n^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-",
+    "server_tg_tps": 55.3
+  },
+  {
+    "idx": 6,
+    "prompt": "Convert the decimal number 2026 to hexadecimal.",
+    "tokens": 153,
+    "sha256": "8cf6c4ce22345d611db33fe5a7b3631b1919126c8f11d1fc2a940a35dcaf3403",
+    "content": "## Converting 2026 to Hexadecimal\n\n**Repeated division by 16:**\n\n| Step | Division | Quotient | Remainder | Hex Digit |\n|------|----------|----------|-----------|-----------|\n| 1 | 2026 \u00f7 16 | 126 | 10 | **A** |\n| 2 | 126 \u00f7 16 | 7 | 14 | **E** |\n| 3 | 7 \u00f7 16 | 0 | 7 | **7** |\n\nReading the remainders from bottom to top:\n\n**2026\u2081\u2080 = 7EA\u2081\u2086**",
+    "server_tg_tps": 54.86
+  },
+  {
+    "idx": 7,
+    "prompt": "List 3 causes of false sharing in multithreaded C++ programs.",
+    "tokens": 192,
+    "sha256": "ff4b475fa229db531d31c0f5c0e4bb9f2665354cc759a746c61a26b8e774f7c4",
+    "content": "## Three Causes of False Sharing\n\n1. **Adjacent variables in the same cache line**\n   Two threads write to different variables that happen to reside on the same 64-byte cache line (e.g., two `int` members in a struct). One thread's write invalidates the cache line in the other core's cache, forcing expensive reloads.\n\n2. **Array elements accessed by different threads**\n   Threads iterate over different indices of a shared array (e.g., `arr[tid]` and `arr[tid+1]`) where those indices fall within the same cache line.\n\n3. **Poorly aligned data structures**\n   Dynamically allocated or stack-allocated objects that aren't aligned to cache-line boundaries, causing logically independent data to straddle a cache-line boundary.\n\n---\n\n**Common fix:** Pad or align shared data to cache-line boundaries using `alignas(std::hardware_destructive_interference_size",
+    "server_tg_tps": 52.91
+  },
+  {
+    "idx": 8,
+    "prompt": "Write a Python generator yielding Fibonacci numbers indefinitely.",
+    "tokens": 182,
+    "sha256": "a2a741834df2b24dcc951afdf12c2d2fd3155cecae1cbb9d946d791364a5a8fe",
+    "content": "```python\ndef fibonacci():\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a + b\n```\n\n**Usage:**\n\n```python\nfib = fibonacci()\nfor _ in range(10):\n    print(next(fib))\n# 0, 1, 1, 2, 3, 5, 8, 13, 21, 34\n```\n\n**How it works:**\n- `a` and `b` track the current and next Fibonacci numbers.\n- `yield a` produces the current number without breaking the loop.\n- `a, b = b, a + b` advances the sequence.\n- `while True` makes it infinite \u2014 the generator is lazy, so it only computes values on demand.",
+    "server_tg_tps": 52.34
+  },
+  {
+    "idx": 9,
+    "prompt": "Explain why TCP uses a 3-way handshake instead of a 2-way handshake in 3 bullet points.",
+    "tokens": 192,
+    "sha256": "ca5b42b49c49eeb3378b5e6c00d081ab1bd68e3847d5ad8251921ee531964f9f",
+    "content": "## Why TCP Uses a 3-Way Handshake\n\n- **Prevents stale/orphaned connections:** If an old SYN packet from a previous connection arrives late, a 2-way handshake would immediately establish an unwanted connection. With 3-way, the client receives the server's SYN-ACK, recognizes it's not a valid request, and sends a RST \u2014 preventing the server from opening a \"half-open\" connection wasting resources.\n\n- **Confirms bidirectional reachability:** The third step (client's ACK) ensures *both* sides can send and receive. A 2-way handshake only confirms the client can reach the server and the server can reach the client \u2014 it doesn't confirm the client can actually receive, since the server never gets acknowledgment.\n\n- **Synchronizes initial sequence numbers (ISNs) both ways:** Each side must communicate its ISN and have it acknowledged before data transfer begins. The 3rd message",
+    "server_tg_tps": 53.19
+  },
+  {
+    "idx": 10,
+    "prompt": "What does `git rebase --onto` do? Explain with one concrete example.",
+    "tokens": 192,
+    "sha256": "824b2855de93801d256613dd64086f93a10306a44038c41422eb3e72c9b2ded9",
+    "content": "## `git rebase --onto`\n\nIt replays commits from one branch onto a **different base commit**, giving you fine-grained control over *which* commits to move and *where* to move them.\n\n### Syntax\n\n```bash\ngit rebase --onto <newbase> <upstream> <branch>\n```\n\n- **`<newbase>`** \u2014 where to replay commits onto\n- **`<upstream>`** \u2014 commits *after* this point are taken (exclusive)\n- **`<branch>`** \u2014 the branch to rebase\n\n### Concrete Example\n\nImagine this history:\n\n```\n      A---B---C  (feature)\n     /\nD---E---F---G  (main)\n```\n\n`feature` was branched from `E`, but `main` has moved ahead to `G`. You want to move **only C** onto `G`,",
+    "server_tg_tps": 53.2
+  },
+  {
+    "idx": 11,
+    "prompt": "Write a bash command to count total lines across all `.py` files recursively.",
+    "tokens": 132,
+    "sha256": "8aa20497b24e36e48704e5609b19c99aa319eb8a55c5c593ea91f925cd922a7b",
+    "content": "```bash\nfind . -name \"*.py\" -exec cat {} + | wc -l\n```\n\n**Breakdown:**\n- `find . -name \"*.py\"` \u2014 recursively finds all `.py` files\n- `-exec cat {} +` \u2014 concatenates all found files (batched for efficiency)\n- `wc -l` \u2014 counts total lines\n\n**Alternative** (using `xargs`):\n\n```bash\nfind . -name \"*.py\" -print0 | xargs -0 cat | wc -l\n```\n\n> `-print0` / `-0` safely handles filenames with spaces or special characters.",
+    "server_tg_tps": 54.11
+  },
+  {
+    "idx": 12,
+    "prompt": "In floating-point IEEE 754 binary32, how many bits are used for sign, exponent, and significand?",
+    "tokens": 70,
+    "sha256": "f3641786ca59a685892e8c967688fced4b5feeec295deb516cb9e0bb13f4a350",
+    "content": "In IEEE 754 binary32 (single precision):\n\n- **Sign**: 1 bit\n- **Exponent**: 8 bits\n- **Significand (mantissa)**: 23 bits (plus 1 implicit leading bit, giving 24 bits of precision)\n\n**Total**: 32 bits",
+    "server_tg_tps": 50.18
+  },
+  {
+    "idx": 13,
+    "prompt": "Explain the CAP theorem concisely with one example of CP vs AP systems.",
+    "tokens": 192,
+    "sha256": "ec2006dce0edb7c1977c23533ae7f906d347d166b4eb924ca0d1b573df9fe8ba",
+    "content": "## CAP Theorem\n\nIn a distributed data store, you can only guarantee **two** of these three simultaneously:\n\n- **C**onsistency \u2014 every read receives the latest write\n- **A**vailability \u2014 every request gets a response (no error)\n- **P**artition tolerance \u2014 system works despite network splits\n\nSince network partitions are inevitable, you must choose **C vs A** during a partition.\n\n## Example\n\n| | **CP** | **AP** |\n|---|---|---|\n| **System** | HBase | Cassandra |\n| **During partition** | Rejects requests from unreachable nodes (sacrifices availability) | All nodes keep accepting writes (sacrifices strong consistency) |\n| **Result** | Reads always return latest data, but some requests fail | All requests succeed, but reads may return stale data until partitions heal |\n\n**In short:** CP",
+    "server_tg_tps": 52.61
+  },
+  {
+    "idx": 14,
+    "prompt": "Write a Python function to check whether two strings are anagrams in O(n) time.",
+    "tokens": 192,
+    "sha256": "91f9ee5adf59010b48c275e422c10970a38e30db5494bc9d39e13cd3b3d3dc8d",
+    "content": "# Checking Anagrams in O(n) Time\n\n```python\ndef are_anagrams(str1: str, str2: str) -> bool:\n    \"\"\"Check if two strings are anagrams of each other in O(n) time.\"\"\"\n    # Different lengths \u2192 can't be anagrams\n    if len(str1) != len(str2):\n        return False\n\n    # Count frequency of each character\n    char_count = {}\n\n    for char in str1:\n        char_count[char] = char_count.get(char, 0) + 1\n\n    for char in str2:\n        if char not in char_count:\n            return False\n        char_count[char] -= 1\n        if char_count[char] == 0:\n            del char_count[char]\n\n    # If all counts cancelled out, it's an anagram\n    return len(char_count) == 0\n```\n\n##",
+    "server_tg_tps": 49.66
+  },
+  {
+    "idx": 15,
+    "prompt": "Why does attention scale quadratically O(N^2) with sequence length in standard Transformers?",
+    "tokens": 192,
+    "sha256": "72a9c3d1338942e306b98b676649d185e29f741fe948871bf98c0b020102b256",
+    "content": "## The Core Reason: All-Pairs Computation\n\nIn standard (self-)attention, every token must compute a compatibility score with every other token.\n\n**Step-by-step:**\n\n1. **Q, K, V projections**: Each of N tokens gets query, key, and value vectors \u2192 O(N) tokens, each with d-dimensional vectors.\n\n2. **Score matrix**: Computing attention scores requires `Q \u00d7 K^T`, where Q is (N \u00d7 d) and K^T is (d \u00d7 N). This produces an **N \u00d7 N matrix** of pairwise scores.\n\n3. **Softmax + weighted sum**: Each of the N rows of the score matrix is softmaxed and multiplied with V (N \u00d7 d) \u2192 another O(N\u00b2) operation.\n\n**The bottleneck is the N \u00d7 N score matrix.** For each of N queries, you compare against all N keys. That's N \u00d7 N = O(N",
+    "server_tg_tps": 49.31
+  }
+]

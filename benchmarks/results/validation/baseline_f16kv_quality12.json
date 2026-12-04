@@ -1,0 +1,129 @@
+{
+  "passed": 10,
+  "executed": 12,
+  "total": 12,
+  "tests": [
+    {
+      "name": "01_coding_lru_ttl",
+      "thinking": false,
+      "tokens": 780,
+      "elapsed_s": 16.106,
+      "server_tg_tps": 54.05,
+      "e2e_tps": 48.43,
+      "pass": true,
+      "output": "PASS_01"
+    },
+    {
+      "name": "02_coding_dijkstra_shortest_count",
+      "thinking": true,
+      "tokens": 3072,
+      "elapsed_s": 59.068,
+      "server_tg_tps": 53.06,
+      "e2e_tps": 52.01,
+      "pass": false,
+      "output": "File \"<TEMP>\\qwen4_eval_f669y7h9\\solution_test.py\", line 3\n    1. **Dijkstra** to get `dist[]` from node 1 (non\\u2011negative weights).\n                                                    ^\nSyntaxError: invalid character '\\u2011' (U+2011)"
+    },
+    {
+      "name": "03_bugfix_interval_subtract",
+      "thinking": false,
+      "tokens": 331,
+      "elapsed_s": 7.337,
+      "server_tg_tps": 53.86,
+      "e2e_tps": 45.11,
+      "pass": true,
+      "output": "PASS_03"
+    },
+    {
+      "name": "04_coding_expression_evaluator",
+      "thinking": false,
+      "tokens": 714,
+      "elapsed_s": 14.222,
+      "server_tg_tps": 53.92,
+      "e2e_tps": 50.2,
+      "pass": false,
+      "output": "Traceback (most recent call last):\n  File \"<TEMP>\\qwen4_eval_c_uu04l0\\solution_test.py\", line 94, in <module>\n    assert eval_expr(\"3 + 2 * 2\") == 7\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+    },
+    {
+      "name": "05_coding_topological_lexicographic",
+      "thinking": false,
+      "tokens": 246,
+      "elapsed_s": 5.38,
+      "server_tg_tps": 55.73,
+      "e2e_tps": 45.72,
+      "pass": true,
+      "output": "PASS_05"
+    },
+    {
+      "name": "06_coding_token_bucket_limiter",
+      "thinking": false,
+      "tokens": 271,
+      "elapsed_s": 5.964,
+      "server_tg_tps": 54.94,
+      "e2e_tps": 45.44,
+      "pass": true,
+      "output": "PASS_06"
+    },
+    {
+      "name": "07_coding_edit_distance_ops",
+      "thinking": false,
+      "tokens": 474,
+      "elapsed_s": 9.459,
+      "server_tg_tps": 55.03,
+      "e2e_tps": 50.11,
+      "pass": true,
+      "output": "PASS_07"
+    },
+    {
+      "name": "08_coding_csv_rfc4180_parser",
+      "thinking": false,
+      "tokens": 386,
+      "elapsed_s": 8.14,
+      "server_tg_tps": 52.78,
+      "e2e_tps": 47.42,
+      "pass": true,
+      "output": "PASS_08"
+    },
+    {
+      "name": "09_bugfix_binary_search_rotated",
+      "thinking": false,
+      "tokens": 147,
+      "elapsed_s": 4.646,
+      "server_tg_tps": 44.91,
+      "e2e_tps": 31.64,
+      "pass": true,
+      "output": "PASS_09"
+    },
+    {
+      "name": "10_coding_dp_word_break_all",
+      "thinking": false,
+      "tokens": 188,
+      "elapsed_s": 4.669,
+      "server_tg_tps": 49.31,
+      "e2e_tps": 40.27,
+      "pass": true,
+      "output": "PASS_10"
+    },
+    {
+      "name": "11_reasoning_math_combinatorics",
+      "thinking": true,
+      "tokens": 431,
+      "elapsed_s": 9.679,
+      "server_tg_tps": 49.35,
+      "e2e_tps": 44.53,
+      "pass": true,
+      "got": "1",
+      "expected": "1"
+    },
+    {
+      "name": "12_reasoning_modular_exponentiation",
+      "thinking": true,
+      "tokens": 259,
+      "elapsed_s": 5.726,
+      "server_tg_tps": 50.49,
+      "e2e_tps": 45.23,
+      "pass": true,
+      "got": "8",
+      "expected": "8"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "avg_tg_tps": 56.59,
+  "avg_client_tg_tps": 56.59,
+  "results": {
+    "long_gen_code_2k": {
+      "prompt_tokens": 185,
+      "completion_tokens": 2500,
+      "ttft_s": 1.586,
+      "gen_s": 39.587,
+      "total_s": 41.172,
+      "timing_source": "server",
+      "pp_tps": 129.33,
+      "tg_tps": 63.13,
+      "server_pp_tps": 129.33,
+      "server_tg_tps": 63.13,
+      "client_pp_tps": 116.68,
+      "client_tg_tps": 63.13,
+      "e2e_tg_tps": 60.72,
+      "draft_accepted": 1574,
+      "draft_total": 3699,
+      "vram_used_mb": 7575,
+      "content_preview": "```python\n\"\"\"\nmini_raft.py \u2014 A self-contained Raft-like replicated key-value store simulation.\n\nThis module implements:\n  1. A deterministic network simulator with partitions, packet drops, and delays.\n  2. Leader electi"
+    },
+    "long_gen_arch_3k": {
+      "prompt_tokens": 229,
+      "completion_tokens": 3500,
+      "ttft_s": 1.696,
+      "gen_s": 69.9,
+      "total_s": 71.595,
+      "timing_source": "server",
+      "pp_tps": 140.19,
+      "tg_tps": 50.06,
+      "server_pp_tps": 140.19,
+      "server_tg_tps": 50.06,
+      "client_pp_tps": 135.06,
+      "client_tg_tps": 50.06,
+      "e2e_tg_tps": 48.89,
+      "draft_accepted": 1885,
+      "draft_total": 6454,
+      "vram_used_mb": 7544,
+      "content_preview": "# Architecture Specification: Chimera \u2014 Hardware-Aware Local LLM Inference Orchestrator\n\n**Version:** 1.0.0-DRAFT\n**Classification:** Open Source / Apache 2.0\n**Target Hardware:** Consumer desktops, 8\u201324 GB VRAM, x86_64/"
+    }
+  }
+}
